@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BELKADI YAHYA - Location de Voitures à Fès | Pas Cher</title>
+    <meta name="description" content="Location de voitures à Fès à partir de 300 MAD/jour. Dacia Logan, Duster, Renault Clio 5, Peugeot 208. Livraison gratuite. Appelez le 06 68 10 46 83.">
+    <meta name="keywords" content="location voiture fès, louer voiture fes, rent car fes morocco, location dacia logan fes, location clio fes, location voiture pas cher fes">
+    <meta property="og:title" content="BELKADI YAHYA - Location de Voitures à Fès">
+    <meta property="og:description" content="Des véhicules récents et bien entretenus à partir de 300 MAD/jour. Réservez maintenant !">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #c1121f;
+            --primary-light: #ff6b6b;
+            --secondary: #1d3557;
+            --secondary-light: #264673;
+            --accent: #f4a261;
+            --accent-light: #ffd166;
+            --success: #2ec4b6;
+            --light: #f8f9fa;
+            --dark: #0d1b2a;
+            --gray: #6c757d;
+            --gray-light: #adb5bd;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.18);
+            --shadow-card: 0 4px 20px rgba(0,0,0,0.08);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* ============ SCROLL ANIMATIONS ============ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ============ TOP BAR ============ */
+        .top-bar {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--dark) 100%);
+            color: var(--white);
+            padding: 10px 0;
+            font-size: 0.85rem;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover {
+            color: var(--white);
+        }
+
+        .top-bar .location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            padding: 8px 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 15px rgba(230,57,70,0.3);
+        }
+
+        .logo-text h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.72rem;
+            color: var(--primary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            transition: all 0.3s;
+            font-size: 0.92rem;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .nav-phone {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+            color: var(--white) !important;
+            font-weight: 700 !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px !important;
+            border-radius: 50px !important;
+            box-shadow: 0 4px 20px rgba(230,57,70,0.35);
+            animation: pulse-btn 2s infinite;
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0a1628 100%);
+            color: var(--white);
+            padding: 90px 0 110px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 700px;
+            height: 700px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.08;
+            animation: float-circle 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.06;
+            animation: float-circle 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-circle {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -30px); }
+            66% { transform: translate(-20px, 20px); }
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-particles span {
+            position: absolute;
+            display: block;
+            width: 3px;
+            height: 3px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            animation: drift 15s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(230, 57, 70, 0.15);
+            color: var(--primary-light);
+            padding: 10px 26px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(230, 57, 70, 0.25);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 22px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            opacity: 0.8;
+            max-width: 580px;
+            margin: 0 auto 38px;
+            line-height: 1.75;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            box-shadow: 0 8px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 45px rgba(230, 57, 70, 0.5);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.08);
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--secondary);
+            transform: translateY(-4px);
+            border-color: transparent;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: var(--white);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 45px rgba(37,211,102,0.4);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 55px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-item .label {
+            font-size: 0.82rem;
+            opacity: 0.65;
+            margin-top: 6px;
+        }
+
+        /* ============ PROMO BANNER ============ */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--accent), #e76f51);
+            padding: 18px 0;
+            text-align: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px);
+        }
+
+        .promo-banner .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .promo-banner i {
+            font-size: 1.2rem;
+        }
+
+        /* ============ CONTAINER ============ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============ SECTION ============ */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(230, 57, 70, 0.08);
+            color: var(--primary);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--secondary);
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            margin-top: 12px;
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============ HOW IT WORKS ============ */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 55px;
+            left: 16%;
+            right: 16%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+            border-radius: 10px;
+            z-index: 0;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            color: var(--white);
+            position: relative;
+        }
+
+        .step-card:nth-child(1) .step-number { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); box-shadow: 0 8px 25px rgba(230,57,70,0.3); }
+        .step-card:nth-child(2) .step-number { background: linear-gradient(135deg, var(--accent), #e76f51); box-shadow: 0 8px 25px rgba(244,162,97,0.3); }
+        .step-card:nth-child(3) .step-number { background: linear-gradient(135deg, var(--success), #20a39e); box-shadow: 0 8px 25px rgba(46,196,182,0.3); }
+
+        .step-number::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2px dashed rgba(0,0,0,0.08);
+        }
+
+        .step-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 0.88rem;
+            color: var(--gray);
+            line-height: 1.6;
+            max-width: 260px;
+            margin: 0 auto;
+        }
+
+        /* ============ CAR CARDS ============ */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 28px;
+        }
+
+        .car-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: linear-gradient(135deg, var(--success), #20a39e);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(46,196,182,0.3);
+        }
+
+        .car-badge.auto {
+            background: linear-gradient(135deg, var(--accent), #e76f51);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(244,162,97,0.3);
+        }
+
+        .car-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .car-card:hover .car-image {
+            transform: scale(1.08);
+        }
+
+        .car-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20px;
+        }
+
+        .car-card:hover .car-image-overlay {
+            opacity: 1;
+        }
+
+        .car-image-overlay span {
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .car-info {
+            padding: 22px 24px 24px;
+        }
+
+        .car-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .car-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .car-rating i {
+            color: var(--accent);
+            font-size: 0.75rem;
+        }
+
+        .car-rating span {
+            font-size: 0.78rem;
+            color: var(--gray);
+            margin-left: 4px;
+        }
+
+        .car-features {
+            display: flex;
+            gap: 12px;
+            margin: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .car-feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: var(--gray);
+            background: var(--light);
+            padding: 5px 12px;
+            border-radius: 50px;
+        }
+
+        .car-feature i {
+            color: var(--primary);
+            font-size: 0.78rem;
+        }
+
+        .car-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .car-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .car-price span {
+            font-size: 0.82rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+
+        .btn-reserve {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            color: var(--white);
+            padding: 12px 26px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(29,53,87,0.2);
+        }
+
+        .btn-reserve:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(230,57,70,0.3);
+        }
+
+        /* ============ TRUST BADGES ============ */
+        .trust-section {
+            background: var(--white);
+            padding: 50px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .trust-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--secondary);
+        }
+
+        .trust-item i {
+            font-size: 1.8rem;
+            color: var(--success);
+        }
+
+        .trust-item .trust-text strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .trust-item .trust-text span {
+            font-size: 0.78rem;
+            color: var(--gray);
+        }
+
+        /* ============ WHATSAPP FLOAT ============ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            width: 62px;
+            height: 62px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.45);
+            animation: whatsapp-bounce 2s infinite;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float .tooltip {
+            position: absolute;
+            right: 75px;
+            background: var(--white);
+            color: var(--dark);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .whatsapp-float:hover .tooltip {
+            opacity: 1;
+        }
+
+        @keyframes whatsapp-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ============ BACK TO TOP ============ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9999;
+            width: 48px;
+            height: 48px;
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: all 0.4s;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* ============ ADVANTAGES ============ */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .advantage-card {
+            background: var(--white);
+            padding: 36px 28px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .advantage-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .advantage-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, rgba(230,57,70,0.1), rgba(244,162,97,0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.6rem;
+            color: var(--primary);
+            transition: all 0.4s;
+        }
+
+        .advantage-card:hover .advantage-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .advantage-card h3 {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .advantage-card p {
+            font-size: 0.88rem;
+            color: var(--gray);
+            line-height: 1.65;
+        }
+
+        /* ============ TESTIMONIALS ============ */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 32px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-card .quote-icon {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 2.5rem;
+            color: rgba(230,57,70,0.08);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 14px;
+        }
+
+        .testimonial-stars i {
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        .testimonial-card p {
+            font-size: 0.92rem;
+            color: var(--gray);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author-info strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--secondary);
+        }
+
+        .testimonial-author-info span {
+            font-size: 0.78rem;
+            color: var(--gray-light);
+        }
+
+        /* ============ CTA ============ */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #a4133c 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 35px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-phone {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--white);
+            color: var(--primary);
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .cta-phone:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 18px 55px rgba(0,0,0,0.3);
+        }
+
+        .cta-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25d366;
+            color: var(--white);
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 40px rgba(37,211,102,0.3);
+        }
+
+        .cta-whatsapp:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 18px 55px rgba(37,211,102,0.4);
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            background: linear-gradient(180deg, var(--dark) 0%, #050d18 100%);
+            color: rgba(255,255,255,0.7);
+            padding: 60px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer h3 {
+            color: var(--white);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer p, .footer li {
+            font-size: 0.88rem;
+            line-height: 1.8;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+            padding-left: 4px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .footer-contact-item i {
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            padding-left: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 25px;
+            text-align: center;
+            font-size: 0.82rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps-grid::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                border-radius: 0 0 var(--radius) var(--radius);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                padding: 60px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 30px;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .cars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-phone {
+                font-size: 1.15rem;
+                padding: 14px 28px;
+            }
+
+            .top-bar .container {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .trust-grid {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== TOP BAR ========== -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Fès, Maroc</span>
+            </div>
+            <div class="top-bar-item">
+                <i class="fas fa-clock"></i>
+                Disponible 7j/7 — de 8h à 22h
+            </div>
+            <a href="tel:0668104683">
+                <i class="fas fa-phone-alt"></i> 06 68 10 46 83
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#accueil" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>BELKADI YAHYA</h2>
+                    <span>Location de voitures · Fès</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#accueil" class="active">Accueil</a></li>
+                <li><a href="#voitures">Voitures</a></li>
+                <li><a href="#avantages">Avantages</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:0668104683" class="nav-phone"><i class="fas fa-phone-alt"></i> 06 68 10 46 83</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="accueil">
+        <div class="hero-particles">
+            <span style="left:10%;animation-delay:0s;animation-duration:18s;width:2px;height:2px;"></span>
+            <span style="left:25%;animation-delay:3s;animation-duration:22s;width:4px;height:4px;"></span>
+            <span style="left:40%;animation-delay:5s;animation-duration:16s;width:2px;height:2px;"></span>
+            <span style="left:55%;animation-delay:1s;animation-duration:20s;width:3px;height:3px;"></span>
+            <span style="left:70%;animation-delay:7s;animation-duration:24s;width:2px;height:2px;"></span>
+            <span style="left:85%;animation-delay:4s;animation-duration:19s;width:3px;height:3px;"></span>
+            <span style="left:95%;animation-delay:2s;animation-duration:21s;width:2px;height:2px;"></span>
+        </div>
+        <div class="container">
+            <span class="hero-badge"><i class="fas fa-star"></i> N°1 à Fès pour la location</span>
+            <h1>Louez Votre Voiture<br>à <span class="highlight">Fès</span> en Toute Confiance</h1>
+            <p>Des véhicules récents, bien entretenus et à prix compétitifs. Réservez en un appel et profitez de la route !</p>
+            <div class="hero-buttons">
+                <a href="tel:0668104683" class="btn btn-primary">
+                    <i class="fas fa-phone-alt"></i> Appeler Maintenant
+                </a>
+                <a href="https://wa.me/212663141536" class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="#voitures" class="btn btn-outline">
+                    <i class="fas fa-car"></i> Voir les Voitures
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="number" data-count="9">0</div>
+                    <div class="label">Voitures disponibles</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" data-count="500">0</div>
+                    <div class="label">Clients satisfaits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" data-count="5">0</div>
+                    <div class="label">Années d'expérience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROMO BANNER ========== -->
+    <div class="promo-banner">
+        <div class="container">
+            <i class="fas fa-gift"></i>
+            <span><strong>Offre Spéciale :</strong> -10% pour toute location de 7 jours ou plus ! Appelez maintenant.</span>
+            <i class="fas fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- ========== TRUST BADGES ========== -->
+    <div class="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item reveal">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="trust-text">
+                        <strong>Assurance Incluse</strong>
+                        <span>Tous risques comprise</span>
+                    </div>
+                </div>
+                <div class="trust-item reveal">
+                    <i class="fas fa-road"></i>
+                    <div class="trust-text">
+                        <strong>Kilométrage Illimité</strong>
+                        <span>Roulez sans limite</span>
+                    </div>
+                </div>
+                <div class="trust-item reveal">
+                    <i class="fas fa-truck"></i>
+                    <div class="trust-text">
+                        <strong>Livraison Gratuite</strong>
+                        <span>Partout à Fès</span>
+                    </div>
+                </div>
+                <div class="trust-item reveal">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <div class="trust-text">
+                        <strong>Sans Caution Élevée</strong>
+                        <span>Procédure simple</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== COMMENT ÇA MARCHE ========== -->
+    <section class="section" id="etapes" style="background: var(--white);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag"><i class="fas fa-clipboard-list"></i> Simple & Rapide</span>
+                <h2>Comment Ça Marche ?</h2>
+                <p>Louez votre voiture en 3 étapes simples</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card reveal">
+                    <div class="step-number">1</div>
+                    <h3>Choisissez votre voiture</h3>
+                    <p>Parcourez notre flotte et sélectionnez le véhicule qui vous convient</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">2</div>
+                    <h3>Appelez-nous</h3>
+                    <p>Un simple appel ou message WhatsApp pour confirmer votre réservation</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">3</div>
+                    <h3>Récupérez & Roulez</h3>
+                    <p>Nous vous livrons la voiture où vous voulez à Fès. Bonne route !</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== VOITURES ========== -->
+    <section class="section" id="voitures">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag"><i class="fas fa-car-side"></i> Notre Flotte</span>
+                <h2>Nos Voitures Disponibles</h2>
+                <p>Choisissez le véhicule qui vous convient et appelez-nous pour réserver</p>
+            </div>
+
+            <div class="cars-grid">
+
+                <!-- Dacia Logan 1 -->
+                <div class="car-card reveal">
+                    <span class="car-badge">Disponible</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://i.pinimg.com/originals/33/96/e7/3396e791ee42796fdc63c37c6e7ef44e.jpg" alt="Dacia Logan" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Dacia Logan</h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>4.5 (32 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Manuelle</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">250 MAD <span>/ jour</span></div>
+                            <a href="tel:0663141536" class="btn-reserve"><i class="fas fa-phone-alt"></i> 06 63 14 15 36</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dacia Logan 2 -->
+                <div class="car-card reveal">
+                    <span class="car-badge">Disponible</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://i.pinimg.com/originals/33/96/e7/3396e791ee42796fdc63c37c6e7ef44e.jpg" alt="Dacia Logan" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Dacia Logan</h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>4.5 (28 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Manuelle</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">250 MAD <span>/ jour</span></div>
+                            <a href="tel:0663141536" class="btn-reserve"><i class="fas fa-phone-alt"></i> 06 63 14 15 36</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duster 1 - Manuelle -->
+                <div class="car-card reveal">
+                    <span class="car-badge">Disponible</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://images.pexels.com/photos/19923026/pexels-photo-19923026.jpeg?auto=compress&cs=tinysrgb&w=640&h=400&fit=crop" alt="Dacia Duster" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Dacia Duster</h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>5.0 (45 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Manuelle</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">350 MAD <span>/ jour</span></div>
+                            <a href="tel:0668104683" class="btn-reserve"><i class="fas fa-phone-alt"></i> Réserver</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duster 2 - Automatique -->
+                <div class="car-card reveal">
+                    <span class="car-badge auto">Automatique</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://1.bp.blogspot.com/-hOTRhAZB4yI/YO70p-XTtbI/AAAAAAAAeOY/RT3KtT5vXTEhHbTQXSu5xUs7zO9-0-2YACLcBGAsYHQ/s1498/dacia-duster-noir-nacre.jpg" alt="Dacia Duster Automatique" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Dacia Duster <small style="color:var(--accent);">— Automatique</small></h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>5.0 (52 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Automatique</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">400 MAD <span>/ jour</span></div>
+                            <a href="tel:0668104683" class="btn-reserve"><i class="fas fa-phone-alt"></i> Réserver</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clio 5 Noir 1 -->
+                <div class="car-card reveal">
+                    <span class="car-badge">Disponible</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://www.auto-mag.fr/wp-content/uploads/2023/07/renault-clio-5-phase-2-e-tech-hybrid-145-2023-photo-laurent-sanson-02.jpg" alt="Renault Clio 5 Noir" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Renault Clio 5 <small style="color:var(--gray);">— Noir</small></h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>5.0 (61 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Manuelle</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">300 MAD <span>/ jour</span></div>
+                            <a href="tel:0668104683" class="btn-reserve"><i class="fas fa-phone-alt"></i> Réserver</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clio 5 Noir 2 -->
+                <div class="car-card reveal">
+                    <span class="car-badge">Disponible</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://www.clio5-forum.de/images/unfurlUrl/08/0874b6da3a0fc1bca446063fc0c2f8f5b83c02e3.jpg" alt="Renault Clio 5 Noir" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Renault Clio 5 <small style="color:var(--gray);">— Noir</small></h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>4.8 (38 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Manuelle</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">300 MAD <span>/ jour</span></div>
+                            <a href="tel:0668104683" class="btn-reserve"><i class="fas fa-phone-alt"></i> Réserver</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peugeot 208 - 1 -->
+                <div class="car-card reveal">
+                    <span class="car-badge">Disponible</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://images.pexels.com/photos/18471354/pexels-photo-18471354.jpeg?auto=compress&cs=tinysrgb&w=640&h=400&fit=crop" alt="Peugeot 208" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Peugeot 208</h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>4.9 (47 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Manuelle</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">300 MAD <span>/ jour</span></div>
+                            <a href="tel:0668104683" class="btn-reserve"><i class="fas fa-phone-alt"></i> Réserver</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peugeot 208 - 2 -->
+                <div class="car-card reveal">
+                    <span class="car-badge">Disponible</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://images.pexels.com/photos/18471356/pexels-photo-18471356.jpeg?auto=compress&cs=tinysrgb&w=640&h=400&fit=crop" alt="Peugeot 208" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Peugeot 208</h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>4.7 (33 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Manuelle</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">300 MAD <span>/ jour</span></div>
+                            <a href="tel:0668104683" class="btn-reserve"><i class="fas fa-phone-alt"></i> Réserver</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sandero -->
+                <div class="car-card reveal">
+                    <span class="car-badge">Disponible</span>
+                    <div class="car-image-wrapper">
+                        <img src="https://www.largus.fr/images/images/sandero-gris-highland.jpg" alt="Dacia Sandero" class="car-image" loading="lazy">
+                        <div class="car-image-overlay"><span><i class="fas fa-phone-alt"></i> Réserver</span></div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Dacia Sandero</h3>
+                        <div class="car-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>4.6 (29 avis)</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="car-feature"><i class="fas fa-gas-pump"></i> Diesel</span>
+                            <span class="car-feature"><i class="fas fa-cogs"></i> Manuelle</span>
+                            <span class="car-feature"><i class="fas fa-users"></i> 5 places</span>
+                            <span class="car-feature"><i class="fas fa-snowflake"></i> Climatisée</span>
+                        </div>
+                        <div class="car-price-row">
+                            <div class="car-price">250 MAD <span>/ jour</span></div>
+                            <a href="tel:0663141536" class="btn-reserve"><i class="fas fa-phone-alt"></i> 06 63 14 15 36</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== AVANTAGES ========== -->
+    <section class="section" id="avantages" style="background: var(--white);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag"><i class="fas fa-shield-alt"></i> Pourquoi Nous ?</span>
+                <h2>Nos Avantages</h2>
+                <p>Ce qui nous distingue des autres</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon"><i class="fas fa-tag"></i></div>
+                    <h3>Meilleurs Prix</h3>
+                    <p>Des tarifs compétitifs et transparents, sans frais cachés ni surprises.</p>
+                </div>
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon"><i class="fas fa-car"></i></div>
+                    <h3>Véhicules Récents</h3>
+                    <p>Notre flotte est régulièrement renouvelée et soigneusement entretenue.</p>
+                </div>
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3>Livraison Gratuite</h3>
+                    <p>Livraison et récupération du véhicule où vous voulez dans Fès.</p>
+                </div>
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Service 7j/7</h3>
+                    <p>Un service client disponible tous les jours pour vous accompagner.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TÉMOIGNAGES ========== -->
+    <section class="section" id="avis">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag"><i class="fas fa-comments"></i> Témoignages</span>
+                <h2>Ce Que Disent Nos Clients</h2>
+                <p>Des centaines de clients satisfaits nous font confiance</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Service excellent ! La voiture était propre, bien entretenue et livrée à l'heure. Je recommande vivement BELKADI YAHYA pour la location à Fès."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MA</div>
+                        <div class="testimonial-author-info">
+                            <strong>Mohammed A.</strong>
+                            <span>Casablanca — Dacia Duster</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Très professionnel et prix imbattable. J'ai loué une Clio 5 pendant une semaine, aucun problème. La livraison à l'aéroport était rapide."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SK</div>
+                        <div class="testimonial-author-info">
+                            <strong>Sara K.</strong>
+                            <span>Rabat — Renault Clio 5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>"Rapport qualité-prix excellent. Voiture propre, climatisation parfaite, et le contact par WhatsApp rend tout très simple. Merci !"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">YB</div>
+                        <div class="testimonial-author-info">
+                            <strong>Youssef B.</strong>
+                            <span>Fès — Peugeot 208</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="reveal">
+                <h2>Prêt à Louer Votre Voiture ?</h2>
+                <p>Appelez-nous maintenant ou envoyez un message WhatsApp pour réserver votre véhicule à Fès</p>
+                <div class="cta-buttons">
+                    <a href="tel:0668104683" class="cta-phone">
+                        <i class="fas fa-phone-alt"></i> 06 68 10 46 83
+                    </a>
+                    <a href="https://wa.me/212663141536" class="cta-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3><i class="fas fa-car"></i> BELKADI YAHYA</h3>
+                    <p>Votre partenaire de confiance pour la location de voitures à Fès. Qualité, fiabilité et prix compétitifs depuis plus de 5 ans.</p>
+                    <div class="footer-social">
+                        <a href="https://wa.me/212663141536" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="tel:0668104683" title="Téléphone"><i class="fas fa-phone-alt"></i></a>
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Nos Voitures</h3>
+                    <ul>
+                        <li><a href="#voitures">Dacia Logan</a></li>
+                        <li><a href="#voitures">Dacia Duster</a></li>
+                        <li><a href="#voitures">Renault Clio 5</a></li>
+                        <li><a href="#voitures">Peugeot 208</a></li>
+                        <li><a href="#voitures">Dacia Sandero</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Liens Utiles</h3>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#voitures">Nos Voitures</a></li>
+                        <li><a href="#avantages">Nos Avantages</a></li>
+                        <li><a href="#avis">Avis Clients</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <a href="tel:0668104683">06 68 10 46 83</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/212663141536">WhatsApp</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Fès, Maroc</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>7j/7 — 8h à 22h</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BELKADI YAHYA — Location de voitures à Fès. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="#accueil">Accueil</a>
+                    <a href="#voitures">Voitures</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== WHATSAPP BUTTON ========== -->
+    <a href="https://wa.me/212663141536" class="whatsapp-float" target="_blank" title="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip">Besoin d'aide ? Écrivez-nous !</span>
+    </a>
+
+    <!-- ========== BACK TO TOP ========== -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ===== Scroll Reveal Animations =====
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 80);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== Counter Animation =====
+        let counterDone = false;
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterDone) {
+                    counterDone = true;
+                    document.querySelectorAll('.stat-item .number[data-count]').forEach(el => {
+                        const target = parseInt(el.dataset.count);
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                                el.textContent = target + '+';
+                            } else {
+                                el.textContent = Math.floor(current);
+                            }
+                        }, 16);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.hero-stats');
+        if (statsSection) counterObserver.observe(statsSection);
+
+        // ===== Navbar Scroll Effect =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== Active Nav Link on Scroll =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 130;
+                if (window.scrollY >= top) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+
+        // ===== Nav Link Click =====
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function () {
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // ===== Back to Top Button =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
